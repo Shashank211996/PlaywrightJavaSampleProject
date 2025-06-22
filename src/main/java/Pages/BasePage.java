@@ -8,11 +8,10 @@ import org.testng.Assert;
 
 import java.nio.file.Paths;
 
-
 public class BasePage extends ConfigUtil{
     Playwright playwright = Playwright.create();
    String browserName = config.getProperty("browserType");
-   String baseUrl = config.getProperty("base_URL");
+  public static String baseUrl = config.getProperty("base_URL");
     public static Page page ;
 
     @Override
@@ -25,15 +24,32 @@ public class BasePage extends ConfigUtil{
                  page = browser.newPage();
                  page.waitForLoadState();
                  page.waitForTimeout(30000);
-                 page.navigate(baseUrl);
             break;
             default:
                 Assert.fail("failed");
 
         }
 
+    }
+    public IPage GetObjectPage (String pageName){
+        IPage pageObj = null;
+        pageName = pageName.toLowerCase();
 
+        switch(pageName) {
+            case "login":
+                pageObj = new LoginPage();
+                break;
+            case "dashboard":
+//                pageObj = new DashboardPage();
+                break;
+            case "home":
+//                pageObj = new HomePage();
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown page: " + pageName);
+        }
 
+        return pageObj;
     }
 
 }
